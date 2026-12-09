@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden TopUp | Demo</title>
+<style>
+:root{--bg:#090a0d;--panel:#14161b;--panel2:#1b1e25;--gold:#e4bd61;--gold2:#b88b32;--muted:#a7a9b0;--line:#30333b;--white:#f6f4ef}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#242019 0,#090a0d 42%);color:var(--white);font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0c0feF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.wrap{max-width:1080px;margin:auto;padding:14px 16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:1px;color:var(--gold);font-size:21px}.sub{font-size:11px;color:var(--muted);letter-spacing:2px}.pill{border:1px solid #725b2d;color:var(--gold);border-radius:30px;padding:7px 11px;font-size:12px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px 0 2px}nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--white);border-radius:10px;padding:10px 13px;white-space:nowrap;cursor:pointer}nav button.active,.btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#17130a;border:0;font-weight:800}
+main{max-width:1080px;margin:auto;padding:18px 16px 55px}.hero{border:1px solid #66532d;border-radius:20px;padding:24px;background:linear-gradient(120deg,#242017,#111318 70%);display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:center}.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px;color:var(--gold)}.hero p{color:#c8c3b7;line-height:1.7;margin:0}.heroMark{font-size:70px;text-align:center;color:var(--gold);text-shadow:0 0 35px #b88b3266}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{background:linear-gradient(160deg,#191c22,#111318);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}.card h2,.card h3{margin:0 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.gold{color:var(--gold)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:13px;color:#d2c9b7}.field input,.field select,.field textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d0f13;color:var(--white);font:inherit;outline:none}.field textarea{min-height:75px;resize:vertical}.btn{margin-top:6px}.btn:disabled{opacity:.5}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.tile{padding:14px 6px;border:1px solid var(--line);background:#101217;border-radius:12px;text-align:center;cursor:pointer}.tile.selected{border-color:var(--gold);background:#292316;color:var(--gold)}.tile b{display:block;font-size:17px}.tile small{color:var(--muted)}.package{border:1px solid var(--line);border-radius:12px;padding:12px;background:#101217;cursor:pointer}.package.selected{border-color:var(--gold);background:#292316}.package strong{display:block;color:var(--gold);margin-bottom:5px}.stat{font-size:24px;color:var(--gold);font-weight:800}.hide{display:none!important}.notice{border:1px solid #715d31;background:#211c11;color:#e7d5a7;padding:11px;border-radius:10px;font-size:12px;line-height:1.6;margin-top:12px}.listItem{padding:11px 0;border-bottom:1px solid var(--line)}.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:#30291a;color:var(--gold)}footer{text-align:center;color:#777;font-size:12px;padding:25px}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.heroMark{display:none}.grid{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div><div class="brand">✦ GOLDEN TOPUP</div><div class="sub">FAST • SIMPLE • DEMO</div></div><span class="pill">BLACK & GOLD</span></div>
+ <nav id="nav">
+  <button class="active" data-page="home">ပင်မ</button><button data-page="topup">Top-up</button><button data-page="account">အကောင့်</button><button data-page="wallet">Wallet</button><button data-page="orders">အော်ဒါများ</button><button data-page="admin">Admin</button><button data-page="support">AI Support</button>
+ </nav>
+</div></header>
+<main>
+<section id="home" class="page">
+ <div class="hero"><div><h1>GOLDEN TOPUP</h1><p>သင့်ရဲ့ Top-up ဝန်ဆောင်မှု Demo Platform။ Operator ရွေးချယ်ခြင်း၊ နမူနာအော်ဒါတင်ခြင်းနှင့် Dashboard များကို စမ်းသပ်နိုင်ပါတယ်။</p><button class="btn primary" onclick="showPage('topup')">Top-up စမ်းသပ်ရန် →</button></div><div class="heroMark">✦</div></div>
+ <div class="grid">
+  <div class="card"><div class="muted">DEMO WALLET BALANCE</div><div class="stat" id="homeBalance">0 Ks</div><div class="muted">နမူနာပြသမှုသာ ဖြစ်ပါတယ်</div></div>
+  <div class="card"><div class="muted">DEMO ORDERS</div><div class="stat" id="homeOrders">0</div><div class="muted">ဒီ browser session အတွင်း တင်ထားသော အော်ဒါများ</div></div>
+ </div>
+ <div class="card"><h2>ဝန်ဆောင်မှုများ</h2><div class="tiles"><div class="tile"><b>MPT</b><small>Top-up</small></div><div class="tile"><b>ATOM</b><small>Top-up</small></div><div class="tile"><b>U9</b><small>Top-up</small></div><div class="tile"><b>Mytel</b><small>Top-up</small></div></div></div>
+ <div class="notice">သတိပြုရန် — ဤ website သည် သင်ယူလေ့ကျင့်ရန် Demo သာဖြစ်ပြီး တကယ့်ငွေပေးချေမှု၊ တကယ့်ဖုန်းဘေလ်ဖြည့်မှု သို့မဟုတ် ငွေသိမ်းဆည်းမှု မလုပ်ဆောင်ပါ။</div>
+</section>
+
+<section id="topup" class="page hide">
+ <div class="card"><h2>Top-up Order Demo</h2><p class="muted">Operator နဲ့ နမူနာ Package ကိုရွေးပြီး အော်ဒါစမ်းတင်နိုင်ပါတယ်။</p>
+  <div class="field"><label>Operator ရွေးပါ</label><div class="tiles" id="operators"><div class="tile selected" data-op="MPT"><b>MPT</b><small>ရွေးရန်</small></div><div class="tile" data-op="ATOM"><b>ATOM</b><small>ရွေးရန်</small></div><div class="tile" data-op="U9"><b>U9</b><small>ရွေးရန်</small></div><div class="tile" data-op="Mytel"><b>Mytel</b><small>ရွေးရန်</small></div></div></div>
+  <div class="field"><label>ဖုန်းနံပါတ် (Demo အတွက်သာ)</label><input id="phone" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx"></div>
+  <div class="field"><label>နမူနာ Package</label><div class="grid" id="packages"><div class="package selected" data-name="Small Demo" data-price="1000"><strong>Small Demo</strong><span>1,000 Ks</span></div><div class="package" data-name="Medium Demo" data-price="3000"><strong>Medium Demo</strong><span>3,000 Ks</span></div><div class="package" data-name="Large Demo" data-price="5000"><strong>Large Demo</strong><span>5,000 Ks</span></div><div class="package" data-name="Custom Demo" data-price="10000"><strong>Custom Demo</strong><span>10,000 Ks</span></div></div></div>
+  <button class="btn primary" onclick="placeOrder()">နမူနာအော်ဒါတင်မယ်</button><div id="orderMessage" class="muted"></div>
+ </div>
+</section>
+
+<section id="account" class="page hide">
+ <div class="card"><h2>Account Demo</h2><p class="muted">အကောင့်မျက်နှာပြင်ကို စမ်းသပ်ပြသရန်သာဖြစ်ပါတယ်။ တကယ့်အကောင့်မဖန်တီးပါ။</p>
+  <div class="field"><label>ပြသမည့်အမည်</label><input id="demoName" placeholder="ဥပမာ - Demo User"></div>
+  <div class="field"><label>အီးမေးလ် (မဖြစ်မနေ မဟုတ်ပါ)</label><input id="demoEmail" type="email" placeholder="demo@example.com"></div>
+  <button class="btn primary" onclick="saveProfile()">Demo Profile သိမ်းမယ်</button><div id="profileMsg" class="muted"></div>
+  <div class="notice">စမ်းသပ်ရာတွင် ကိုယ်ရေးကိုယ်တာအချက်အလက်၊ စကားဝှက်၊ OTP သို့မဟုတ် အမှန်တကယ်ဖုန်းနံပါတ် မထည့်ပါနှင့်။</div>
+ </div>
+</section>
+
+<section id="wallet" class="page hide">
+ <div class="card"><h2>Wallet Dashboard Demo</h2><div class="muted">နမူနာလက်ကျန်ငွေ</div><div class="stat" id="walletBalance">0 Ks</div><p class="muted">ငွေသွင်း/ငွေထုတ် မလုပ်နိုင်သော UI Demo ဖြစ်ပါတယ်။</p>
+  <div class="grid"><div class="card"><h3>Deposit</h3><p class="muted">KBZPay / WavePay ချိတ်ဆက်မှု မပါဝင်သေးပါ။</p><button class="btn" disabled>Demo တွင် ပိတ်ထားသည်</button></div><div class="card"><h3>Withdraw</h3><p class="muted">ငွေထုတ်ခြင်း မလုပ်ဆောင်ပါ။</p><button class="btn" disabled>Demo တွင် ပိတ်ထားသည်</button></div></div>
+ </div>
+</section>
+
+<section id="orders" class="page hide">
+ <div class="card"><h2>Order History</h2><div id="orderList" class="muted">အော်ဒါမရှိသေးပါ။ Top-up စာမျက်နှာမှ Demo Order တင်ကြည့်ပါ။</div></div>
+</section>
+
+<section id="admin" class="page hide">
+ <div class="card"><h2>Admin Dashboard Demo</h2><p class="muted">အောက်ပါကိန်းဂဏန်းများသည် ဒီ browser session ထဲက နမူနာအချက်အလက်များသာ ဖြစ်ပါတယ်။</p>
+  <div class="grid"><div class="card"><div class="muted">စုစုပေါင်းအော်ဒါ</div><div class="stat" id="adminOrders">0</div></div><div class="card"><div class="muted">Demo Sales Total</div><div class="stat" id="adminSales">0 Ks</div></div></div>
+  <h3>နောက်ဆုံးအော်ဒါများ</h3><div id="adminList" class="muted">အော်ဒါမရှိသေးပါ။</div>
+  <div class="notice">Admin အတွက် တကယ့် Login၊ ခွင့်ပြုချက်၊ Database နှင့် Server လုံခြုံရေး မတည်ဆောက်ရသေးပါ။ ဤ Demo ကို အများပြည်သူသုံး Admin Panel အဖြစ် မသုံးပါနှင့်။</div>
+ </div>
+</section>
+
+<section id="support" class="page hide">
+ <div class="card"><h2>AI Customer Support Demo</h2><p class="muted">မေးခွန်းတစ်ခုရွေးပါ။ အလိုအလျောက် နမူနာအဖြေ ပြပေးပါမယ်။</p>
+  <div class="field"><label>မေးခွန်း</label><select id="question"><option value="order">အော်ဒါဘယ်မှာကြည့်ရမလဲ။</option><option value="wallet">Wallet က တကယ်ငွေသိမ်းထားလား။</option><option value="pay">KBZPay / WavePay နဲ့ ပေးချေလို့ရလား။</option><option value="api">DigiZay API ချိတ်ပြီးပြီလား။</option></select></div>
+  <button class="btn primary" onclick="answerSupport()">အဖြေကြည့်မယ်</button><div id="supportAnswer" class="card muted">မေးခွန်းရွေးပြီး ခလုတ်နှိပ်ပါ။</div>
+ </div>
+</section>
+</main>
+<footer>GOLDEN TOPUP • Learning Demo • No real transactions</footer>
+<script>
+let selectedOperator='MPT', selectedPackage={name:'Small Demo',price:1000}, orders=[], profile={name:'Guest'};
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hide'));document.getElementById(id).classList.remove('hide');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));refresh();}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('#operators .tile').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('#operators .tile').forEach(x=>x.classList.remove('selected'));t.classList.add('selected');selectedOperator=t.dataset.op;}));
+document.querySelectorAll('#packages .package').forEach(p=>p.addEventListener('click',()=>{document.querySelectorAll('#packages .package').forEach(x=>x.classList.remove('selected'));p.classList.add('selected');selectedPackage={name:p.dataset.name,price:Number(p.dataset.price)};}));
+function placeOrder(){let phone=document.getElementById('phone').value.trim();if(!/^09\d{7,9}$/.test(phone)){document.getElementById('orderMessage').textContent='Demo ဖုန်းနံပါတ်ပုံစံ 09xxxxxxxxx ကို စမ်းသုံးပါ။';return;}let o={id:'GT-'+String(orders.length+1).padStart(4,'0'),op:selectedOperator,phone:phone.slice(0,3)+'****'+phone.slice(-3),pkg:selectedPackage.name,price:selectedPackage.price,status:'Demo Pending',time:new Date().toLocaleString()};orders.unshift(o);document.getElementById('orderMessage').textContent='နမူနာအော်ဒါ ဖန်တီးပြီးပါပြီ။ Order ID: '+o.id;refresh();}
+function saveProfile(){let n=document.getElementById('demoName').value.trim();profile.name=n||'Guest';document.getElementById('profileMsg').textContent='Demo Profile: '+profile.name+' (ဒီ session အတွင်းသာ)';}
+function refresh(){let count=orders.length,total=orders.reduce((s,o)=>s+o.price,0);['homeOrders','adminOrders'].forEach(id=>document.getElementById(id).textContent=count);['homeBalance','walletBalance'].forEach(id=>document.getElementById(id).textContent='0 Ks');document.getElementById('adminSales').textContent=total.toLocaleString()+' Ks';let markup=orders.length?orders.map(o=>`<div class="listItem"><div class="row"><b>${o.id}</b><span class="tag">${o.status}</span></div><div class="muted">${o.op} • ${o.phone} • ${o.pkg} • ${o.price.toLocaleString()} Ks</div><div class="muted">${o.time}</div></div>`).join(''):'အော်ဒါမရှိသေးပါ။ Top-up စာမျက်နှာမှ Demo Order တင်ကြည့်ပါ။';document.getElementById('orderList').innerHTML=markup;document.getElementById('adminList').innerHTML=markup;}
+function answerSupport(){let q=document.getElementById('question').value;let a={order:'အော်ဒါများကို “အော်ဒါများ” စာမျက်နှာတွင် ကြည့်နိုင်ပါတယ်။ ဤနေရာတွင် Demo အော်ဒါများသာ ပြသပါတယ်။',wallet:'မဟုတ်ပါ။ Wallet သည် UI Demo သာဖြစ်ပြီး ငွေကို အမှန်တကယ် သိမ်းဆည်းခြင်း မရှိပါ။',pay:'မရသေးပါ။ KBZPay / WavePay ငွေပေးချေမှုကို မချိတ်ဆက်ထားပါ။',api:'မချိတ်ဆက်ရသေးပါ။ DigiZay ၏ တရားဝင် API စာရွက်စာတမ်းနှင့် Server ဘက် လုံခြုံသော စနစ် လိုအပ်ပါတယ်။'};document.getElementById('supportAnswer').textContent=a[q];}
+refresh();
+</script>
+</body></html>
