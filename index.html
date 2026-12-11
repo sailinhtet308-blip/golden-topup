@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0d">
+<title>Golden TopUp</title>
+<style>
+:root{--bg:#09090d;--panel:#15151c;--panel2:#1e1e27;--gold:#e5bd61;--gold2:#b78b36;--text:#f7f3e9;--muted:#aaa5a0;--line:#34313a;--green:#52c78b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#242019 0,#09090d 42%);color:var(--text);font-family:system-ui,"Noto Sans Myanmar",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0b0fee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.wrap{max-width:900px;margin:auto;padding:14px 16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:900;letter-spacing:1px;color:var(--gold)}.tag{font-size:11px;color:var(--muted)}
+button,.btn{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#17130b;font-weight:800;font-size:14px;cursor:pointer}
+nav{display:flex;gap:8px;overflow:auto;padding:10px 0 2px}nav button{white-space:nowrap;background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:9px 13px}nav button.active{background:var(--gold);color:#17130b}
+.hero{padding:26px 20px;border:1px solid #66502a;border-radius:20px;background:linear-gradient(135deg,#292115,#111116 65%);margin:18px 0}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:30px;line-height:1.25;margin:9px 0}.hero p{color:#d0c8bb;margin:0 0 16px;font-size:14px}.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid #66502a;border-radius:99px;padding:6px 10px;color:var(--gold);font-size:12px}
+h2{font-size:19px;margin:24px 0 12px}.muted{color:var(--muted);font-size:13px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filters button{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:9px 12px}.filters button.active{border-color:var(--gold);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:linear-gradient(145deg,#1b1b23,#111116);border:1px solid var(--line);border-radius:15px;padding:14px}.operator{font-size:11px;color:var(--gold);font-weight:800}.pkg{font-weight:800;margin:8px 0 5px}.detail{font-size:12px;color:var(--muted);min-height:34px}.price{font-size:18px;font-weight:900;color:var(--gold);margin:10px 0}.card button{width:100%;padding:10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}label{display:block;font-size:13px;color:#d6cdbd;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e0e13;color:var(--text);font:inherit}textarea{min-height:75px;resize:vertical}.full{width:100%;margin-top:14px}.hidden{display:none!important}.order{border-bottom:1px solid var(--line);padding:12px 0}.status{font-size:11px;color:var(--green)}.empty{color:var(--muted);font-size:13px;padding:12px 0}.notice{font-size:12px;color:#d6cdbd;background:#292317;border:1px solid #66502a;padding:12px;border-radius:12px;line-height:1.6}
+footer{text-align:center;padding:25px 10px 40px;color:var(--muted);font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h1{font-size:38px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div><div class="brand">👑 GOLDEN TOPUP</div><div class="tag">DATA • VOICE • TOP-UP</div></div><button onclick="showSection('orders')">My Orders</button></div>
+ <nav><button class="active" id="nav-home" onclick="showSection('home')">Home</button><button id="nav-packages" onclick="showSection('packages')">Packages</button><button id="nav-orders" onclick="showSection('orders')">Order History</button></nav>
+</div></header>
+<main class="wrap">
+<section id="home">
+ <div class="hero"><div class="eyebrow">WELCOME TO GOLDEN TOPUP</div><h1>သင့်အတွက် Data & Voice Package များ</h1><p>ATOM • MYTEL • U9 Package များကို ရွေးချယ်ပြီး Order စမ်းသပ်တင်နိုင်ပါပြီ။</p><div class="pills"><span class="pill">Black & Gold</span><span class="pill">Easy Order</span><span class="pill">Mobile Friendly</span></div></div>
+ <h2>Operator ရွေးချယ်ပါ</h2><div class="grid">
+  <div class="card"><div class="operator">OPERATOR</div><div class="pkg">ATOM</div><div class="detail">Data & Voice Packages</div><button onclick="filterOperator('ATOM')">ကြည့်ရန်</button></div>
+  <div class="card"><div class="operator">OPERATOR</div><div class="pkg">MYTEL</div><div class="detail">Data, 5G Bonus & Call</div><button onclick="filterOperator('Mytel')">ကြည့်ရန်</button></div>
+  <div class="card"><div class="operator">OPERATOR</div><div class="pkg">U9</div><div class="detail">Data & Combo Packages</div><button onclick="filterOperator('U9')">ကြည့်ရန်</button></div>
+ </div>
+ <div class="notice" style="margin-top:16px">မှတ်ချက် - ယခု Website သည် စမ်းသပ် Demo ဖြစ်သည်။ ငွေပေးချေမှု သို့မဟုတ် တကယ့် Top-up ကို အလိုအလျောက် မလုပ်ဆောင်သေးပါ။</div>
+</section>
+<section id="packages" class="hidden">
+ <h2>Package စာရင်း</h2><p class="muted">Package ကိုရွေးပြီး Order Form ဖြည့်ပါ။ ဈေးနှုန်းများသည် နမူနာဖြစ်ပြီး မရောင်းချမီ အတည်ပြုပါ။</p>
+ <div class="filters"><button class="active" onclick="filterOperator('အားလုံး',this)">အားလုံး</button><button onclick="filterOperator('ATOM',this)">ATOM</button><button onclick="filterOperator('Mytel',this)">Mytel</button><button onclick="filterOperator('U9',this)">U9</button></div>
+ <div id="packageGrid" class="grid"></div>
+</section>
+<section id="orderForm" class="hidden">
+ <h2>Order တင်ရန်</h2><div class="panel">
+  <div class="notice">Demo Order သာဖြစ်သည်။ အမှန်တကယ်ငွေလွှဲရန် မလိုပါ။</div>
+  <label>Operator</label><select id="op"><option>ATOM</option><option>Mytel</option><option>U9</option></select>
+  <label>Package</label><input id="pkg" readonly>
+  <label>ဖုန်းနံပါတ်</label><input id="phone" inputmode="tel" placeholder="09xxxxxxxxx" maxlength="15">
+  <label>Customer အမည် (မဖြစ်မနေမဟုတ်)</label><input id="customer" placeholder="အမည်">
+  <label>မှတ်ချက်</label><textarea id="note" placeholder="လိုအပ်ပါက မှတ်ချက်ရေးပါ"></textarea>
+  <div class="price" id="orderPrice">0 Ks</div><button class="full" onclick="submitOrder()">Demo Order တင်မည်</button><button class="full" style="background:#30303a;color:white" onclick="showSection('packages')">ပြန်သွားရန်</button>
+ </div>
+</section>
+<section id="orders" class="hidden"><h2>Order History</h2><div class="notice">ဤစာရင်းကို လက်ရှိ Browser / ဖုန်းထဲတွင်သာ သိမ်းထားသည်။ အခြားဖုန်း သို့မဟုတ် Admin ထံ မရောက်ပါ။</div><div id="orderList" class="panel"></div></section>
+<section id="admin" class="hidden"><h2>Admin Demo</h2><div class="notice">ဒီနေရာသည် UI နမူနာသာဖြစ်ပြီး Login လုံခြုံရေး၊ Server Database မပါဝင်သေးပါ။ အများသုံး Admin အဖြစ် မသုံးပါနှင့်။</div><div id="adminList" class="panel"></div></section>
+</main>
+<footer>👑 GOLDEN TOPUP<br>Fast • Easy • Reliable<br><span>Demo Website – Not a live payment service</span></footer>
+<script>
+const products=[
+['ATOM','870 MB','3 ရက် • Data',1200],['ATOM','999 MB','Data Package',1300],['ATOM','2,950 MB','Data Package',2800],['ATOM','5,900 MB','Data Package',5500],['ATOM','7,000 MB','Data Package',6500],['ATOM','15 GB','Data Package',10700],['ATOM','13,635 MB + Call','Data & Voice Combo',16000],['ATOM','30 GB + Call','Data & Voice Combo',16000],
+['Mytel','300 MB','Data Package',500],['Mytel','800 MB + 5G Bonus','Data Package',1200],['Mytel','1 GB','Data Package',1200],['Mytel','1.7 GB + 5G Bonus','Data Package',2200],['Mytel','5 GB','Data Package',5500],['Mytel','10 GB','Data Package',10700],['Mytel','120 GB','Data Package',31500],['Mytel','Any-net 41 Min','Voice Package',1100],
+['U9','1 GB','Data Package',1200],['U9','5 GB','Data Package',3400],['U9','5 GB + Gaming','Combo Package',5500],['U9','7 GB + Call','Combo Package',9700],['U9','15 GB + Gaming','Combo Package',10700],['U9','30 GB + Combo','Data & Voice Combo',21000]
+];
+let chosen=null, currentFilter='အားလုံး';
+function money(n){return Number(n).toLocaleString('en-US')+' Ks'}
+function renderProducts(){
+ const list=products.filter(p=>currentFilter==='အားလုံး'||p[0]===currentFilter);
+ document.getElementById('packageGrid').innerHTML=list.map((p,i)=>`<div class="card"><div class="operator">${p[0].toUpperCase()}</div><div class="pkg">${p[1]}</div><div class="detail">${p[2]}</div><div class="price">${money(p[3])}</div><button onclick="chooseProduct(${products.indexOf(p)})">Order တင်မည်</button></div>`).join('');
+}
+function filterOperator(op,btn){currentFilter=op;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else document.querySelectorAll('.filters button').forEach(b=>{if(b.textContent===op)b.classList.add('active')});showSection('packages');renderProducts()}
+function showSection(s){
+ ['home','packages','orderForm','orders','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==s));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ const map={home:'nav-home',packages:'nav-packages',orders:'nav-orders'};
+ if(map[s])document.getElementById(map[s]).classList.add('active');
+ if(s==='orders')renderOrders();
+ window.scrollTo(0,0);
+}
+function chooseProduct(i){chosen=products[i];document.getElementById('op').value=chosen[0];document.getElementById('pkg').value=chosen[1]+' — '+chosen[2];document.getElementById('orderPrice').textContent=money(chosen[3]);showSection('orderForm')}
+function submitOrder(){
+ const phone=document.getElementById('phone').value.trim();
+ if(!chosen){alert('Package ရွေးချယ်ပါ');return}
+ if(!/^09\d{7,9}$/.test(phone)){alert('ဖုန်းနံပါတ်ကို 09 ဖြင့် မှန်ကန်စွာ ဖြည့်ပါ');return}
+ const order={id:'GT'+Date.now().toString().slice(-8),operator:chosen[0],pkg:chosen[1],price:chosen[3],phone,name:document.getElementById('customer').value.trim(),note:document.getElementById('note').value.trim(),date:new Date().toLocaleString(),status:'Demo – မပို့ရသေးပါ'};
+ const orders=JSON.parse(localStorage.getItem('gt_demo_orders')||'[]');orders.unshift(order);localStorage.setItem('gt_demo_orders',JSON.stringify(orders));
+ alert('Demo Order ကို ဒီဖုန်းထဲမှာ သိမ်းပြီးပါပြီ။ တကယ့် Top-up မလုပ်ရသေးပါ။');document.getElementById('phone').value='';document.getElementById('customer').value='';document.getElementById('note').value='';showSection('orders');
+}
+function renderOrders(){
+ const orders=JSON.parse(localStorage.getItem('gt_demo_orders')||'[]'),el=document.getElementById('orderList');
+ el.innerHTML=orders.length?orders.map(o=>`<div class="order"><b>${o.operator} – ${o.pkg}</b><div class="price">${money(o.price)}</div><div class="muted">Order: ${o.id}<br>ဖုန်း: ${o.phone}<br>${o.date}</div><div class="status">${o.status}</div></div>`).join(''):'<div class="empty">Order မရှိသေးပါ။ Package မှာယူပြီး စမ်းသပ်ကြည့်ပါ။';
+}
+renderProducts();
+</script>
+</body>
+</html>
